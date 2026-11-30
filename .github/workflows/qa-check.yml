@@ -1,0 +1,10 @@
+name: QA check
+on: pull_request
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fails on the first attempt, passes on a re-run
+        run: |
+          echo "attempt ${{ github.run_attempt }}"
+          test "${{ github.run_attempt }}" -gt 1
